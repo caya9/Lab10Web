@@ -20,7 +20,65 @@
     table.data th,table.data td{border:1px solid #cbd5e1;padding:8px;text-align:left}
     table.data th{background:#1e3a8a;color:#fff}
     td{vertical-align:top;padding:6px 10px}
-    input[type=text],textarea,select{width:100%;min-width:280px;padding:6px}
+   input[type=text],
+input[type=email],
+input[type=password],
+textarea,
+select {
+    width:100%;
+    max-width:450px;
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:5px;
+    margin-top:5px;
+}
+
+button {
+    padding:9px 18px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#2563eb;
+}
+
+main {
+    flex:1;
+    padding:24px;
+}
+
+nav a {
+    display:block;
+    padding:10px;
+    color:#1e3a8a;
+    text-decoration:none;
+}
+
+nav a:hover {
+    background:#cbd5e1;
+}
+
+table.data {
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table.data th,
+table.data td {
+    border:1px solid #cbd5e1;
+    padding:10px;
+    text-align:left;
+}
+
+table.data th {
+    background:#1e3a8a;
+    color:white;
+}
     button{padding:6px 14px;cursor:pointer}
     .error{color:#b91c1c}
     .ok{background:#dcfce7;border:1px solid #16a34a;padding:8px 12px;margin-bottom:12px}
