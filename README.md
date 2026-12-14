@@ -1,6 +1,6 @@
 # LAB 10 WEB - PHP OOP DAN FRAMEWORK MODULAR
  
-## Praktikum 10: PHP OOP dan Framework Modular
+## Praktikum 10-11-12: PHP OOP dan Framework Modular
 **Mata Kuliah:** Pemrograman Web
  
 ## 1. Identitas Mahasiswa
@@ -435,3 +435,177 @@ Melalui praktikum ini, mahasiswa dapat memahami penerapan PHP OOP dan framework 
  
 **Praktikum 10 - Pemrograman Web**
 **Universitas Pelita Bangsa**
+ 
+---
+ 
+# Praktikum 12: Integrasi API REST, JSON, dan Fetch (AJAX)
+ 
+**Nama:** Chaya Aulia · **NIM:** 312510197 · **Kelas:** I251B
+**Dosen Pengampu:** Agung Nugroho, S.Kom., M.Kom.
+ 
+## Pendahuluan
+Praktikum 12 melanjutkan project Lab10Web (Praktikum 10: PHP OOP modular, Praktikum 11: autentikasi dan session) dengan **REST API** artikel berformat **JSON** dan halaman yang memakai **Fetch API (AJAX)**, sehingga data dapat dibaca, ditambah, diubah, dan dihapus tanpa memuat ulang halaman.
+ 
+## Tujuan Praktikum
+1. Memahami API, REST, endpoint, request, response, dan JSON.
+2. Menggunakan HTTP method GET, POST, PUT/PATCH, dan DELETE.
+3. Membuat endpoint JSON dengan status HTTP yang sesuai.
+4. Mengambil dan mengirim data dengan Fetch tanpa reload.
+5. Menerapkan validasi, autentikasi, otorisasi, dan perlindungan CSRF.
+ 
+## Struktur Direktori (bagian Praktikum 12)
+```
+lab10_php_oop/
+├── api/artikel.php              (baru: REST API)
+├── assets/js/artikel-api.js     (baru: Fetch)
+├── module/artikel/api-demo.php  (baru: halaman demo)
+├── class/Database.php           (diperbarui: method untuk API)
+├── template/sidebar.php         (diperbarui: menu Demo API)
+├── index.php                    (diperbarui: route artikel/api-demo)
+└── screenshoot-praktikum-12/
+```
+ 
+## Langkah-Langkah Praktikum
+### Langkah 1. Menjalankan XAMPP
+Apache dan MySQL dijalankan melalui XAMPP Control Panel.
+![Apache dan MySQL berstatus Running](screenshoot-praktikum-12/01_persiapan_browser_xampp_running.png.png)
+ 
+### Langkah 2. Membuat Folder api dan assets
+Folder `api/` dan `assets/js/` ditambahkan pada project yang sama tanpa menghapus fitur lama.
+![Struktur folder api dan assets](screenshoot-praktikum-12/02_vscode_struktur_folder_api_assets.png.png)
+ 
+### Langkah 3. Method Database untuk API
+Properti koneksi tetap tertutup (enkapsulasi), sehingga ditambahkan method `getAllArtikelDetail()`, `lastInsertId()`, dan `deleteArtikelAffected()`.
+![Method tambahan pada Database.php](screenshoot-praktikum-12/03_vscode_database_method_api.png.png)
+ 
+![Data awal tabel artikel](screenshoot-praktikum-12/04_phpmyadmin_data_artikel_awal.png.png)
+ 
+### Langkah 4. Membuat Endpoint API
+`api/artikel.php` mengirim JSON murni tanpa template HTML. Fungsi bantu `kirimJson()` dan `kirimError()` membuat format respons seragam.
+![Fungsi bantu pada api/artikel.php](screenshoot-praktikum-12/05_vscode_api_artikel_helper.png.png)
+ 
+![Penanganan method GET](screenshoot-praktikum-12/06_vscode_api_artikel_get.png.png)
+ 
+### Langkah 5. Menguji Endpoint GET
+![JSON daftar artikel](screenshoot-praktikum-12/07_browser_json_get_daftar.png.png)
+ 
+![JSON satu artikel berdasarkan id](screenshoot-praktikum-12/08_browser_json_get_satu_id.png.png)
+ 
+### Langkah 6. Halaman Demo dan Fetch
+`api-demo.php` berisi daftar dan form, sedangkan `artikel-api.js` menangani request. Data ditampilkan dengan `textContent` agar aman dari XSS. Route `artikel/api-demo` didaftarkan pada whitelist.
+![Kode module/artikel/api-demo.php](screenshoot-praktikum-12/09_vscode_artikel_api_demo_php.png.png)
+ 
+![Kode assets/js/artikel-api.js](screenshoot-praktikum-12/10_vscode_artikel_api_js_fetch.png.png)
+ 
+![Menu Demo API pada sidebar](screenshoot-praktikum-12/11_vscode_index_route_sidebar.png.png)
+ 
+![Daftar artikel diambil dengan Fetch](screenshoot-praktikum-12/12_browser_api_demo_daftar.png.png)
+ 
+### Langkah 7. Empty State dan Error State
+![Empty state: belum ada artikel](screenshoot-praktikum-12/13_browser_api_demo_empty_state.png.png)
+ 
+![Error state saat jaringan terputus](screenshoot-praktikum-12/14_browser_api_demo_error_state.png.png)
+ 
+### Langkah 8. Uji Penolakan Request
+POST tanpa login ditolak dengan **401** berupa JSON, sedangkan judul dan isi kosong ditolak dengan **400**.
+![Console: POST tanpa login ditolak 401](screenshoot-praktikum-12/16_browser_api_demo_post_tanpa_login_401.png.png)
+ 
+![Network: respons JSON 401](screenshoot-praktikum-12/17_devtools_network_post_401.png.png)
+ 
+![Console: validasi judul dan isi, status 400](screenshoot-praktikum-12/18_devtools_console_post_400_validasi.png.png)
+ 
+### Langkah 9. POST Data Valid
+![Artikel berhasil ditambahkan tanpa reload](screenshoot-praktikum-12/19_browser_api_demo_post_berhasil.png.png)
+ 
+![Network: request payload POST](screenshoot-praktikum-12/20_devtools_network_post_201_payload.png.png)
+ 
+![Network: response POST](screenshoot-praktikum-12/21_devtools_network_post_201_response.png.png)
+ 
+![Data tersimpan di phpMyAdmin](screenshoot-praktikum-12/22_phpmyadmin_data_tersimpan.png.png)
+ 
+![Karakter HTML tampil sebagai teks, tidak dijalankan](screenshoot-praktikum-12/23_browser_api_demo_html_sebagai_teks.png.png)
+ 
+### Langkah 10. Pengayaan PUT, PATCH, dan DELETE
+PUT mengganti seluruh data, PATCH mengubah sebagian, dan DELETE khusus role admin.
+![Kode PUT, PATCH, dan DELETE](screenshoot-praktikum-12/24_vscode_api_put_patch_delete.png.png)
+ 
+![Artikel berhasil diperbarui, request berstatus 200](screenshoot-praktikum-12/25_browser_api_demo_mode_ubah.png.png)
+ 
+![Network: request PUT 200 OK](screenshoot-praktikum-12/26_devtools_network_put_200.png.png)
+ 
+![Pesan artikel berhasil dihapus](screenshoot-praktikum-12/15_devtools_console_post_400_validasi.png.png)
+ 
+ 
+## Dokumentasi API
+URL dasar: `http://localhost/lab10_php_oop/api/artikel.php`
+ 
+| Method | URL | Akses | Sukses |
+|---|---|---|---|
+| GET | artikel.php | Publik | 200 |
+| GET | artikel.php?id=N | Publik | 200 |
+| POST | artikel.php | Login + CSRF | 201 |
+| PUT | artikel.php?id=N | Login + CSRF | 200 |
+| PATCH | artikel.php?id=N | Login + CSRF | 200 |
+| DELETE | artikel.php?id=N | Admin + CSRF | 200 |
+ 
+Autentikasi memakai cookie session. Request selain GET wajib mengirim header `X-CSRF-Token` yang tersedia di halaman demo.
+ 
+Contoh request POST:
+```
+Content-Type: application/json
+X-CSRF-Token: <token>
+ 
+{"judul":"Belajar API","kategori":"Teknologi","status":"publish","isi":"REST API memakai JSON dan HTTP method."}
+```
+Contoh respons sukses (201) dan gagal (401):
+```
+{"success":true,"message":"Artikel berhasil ditambahkan","id":8}
+{"success":false,"message":"Silakan login terlebih dahulu"}
+```
+ 
+## Cara Menjalankan
+1. Salin project ke `C:\xampp\htdocs\lab10_php_oop\`, lalu jalankan Apache (mod_rewrite aktif) dan MySQL.
+2. Siapkan database `latihan_oop` (lihat Praktikum 10). Untuk kolom autentikasi Praktikum 11, jalankan sekali:
+```sql
+ALTER TABLE users
+  ADD password_hash VARCHAR(255) NOT NULL,
+  ADD role VARCHAR(20) NOT NULL DEFAULT 'user';
+```
+3. Sesuaikan `base_url` pada `config.php`.
+4. Buka `http://localhost/lab10_php_oop/artikel/api-demo`. Login dahulu untuk menambah atau mengubah data; menghapus memerlukan akun admin.
+ 
+## Pengujian
+| No | Skenario | Hasil | Bukti |
+|---|---|---|---|
+| 1 | GET artikel | 200, JSON daftar | Screenshot |
+| 2 | GET saat tabel kosong | Halaman menampilkan “Belum ada artikel.” | Screenshot |
+| 3 | POST tanpa judul/isi | 400, pesan validasi | Screenshot |
+| 4 | POST tanpa login | 401 JSON, bukan redirect | Screenshot |
+| 5 | POST valid | Data tersimpan (kode 201) | Screenshot |
+| 6 | Method tidak didukung | 405 | Uji tambahan |
+| 7 | Database tidak tersedia | 500, pesan umum | Uji tambahan |
+| 8 | Jaringan gagal | Pesan error di halaman | Screenshot |
+| 9 | Data berisi HTML | Tampil sebagai teks | Screenshot |
+| 10 | PATCH sebagian data | 200 | Uji tambahan |
+| 11 | DELETE oleh role user | 403 | Uji tambahan |
+ 
+Uji tambahan dijalankan terpisah dengan cURL memakai server PHP bawaan dan MariaDB, bukan XAMPP.
+
+ 
+## Keamanan yang Diterapkan
+- Validasi input di server dan prepared statement pada query.
+- Autentikasi (401), otorisasi role admin untuk DELETE (403), dan token CSRF.
+- Detail exception hanya dicatat di log; client menerima pesan umum.
+- Data ditampilkan dengan `textContent`; respons tidak memuat data sensitif.
+- Pada server publik aplikasi wajib memakai HTTPS.
+ 
+## Kendala dan Langkah Debugging
+| Kendala | Cara memeriksa dan mengatasi |
+|---|---|
+| Warning PHP dapat merusak format JSON | `display_errors` dimatikan di endpoint; detail dicatat lewat `error_log`. |
+| Fetch menerima redirect HTML, bukan JSON | Endpoint tidak memakai `Auth::requireLogin()`, tetapi membalas JSON 401. |
+| Penyebab request gagal tidak terlihat | Periksa tab Network (status, payload, response) dan Console. |
+ 
+## Kesimpulan
+Praktikum 12 berhasil menambahkan REST API artikel dan halaman demo berbasis Fetch pada project yang sama. Data dapat diproses tanpa reload, dengan status HTTP yang sesuai serta perlindungan autentikasi, otorisasi, validasi, dan CSRF.
+ 
