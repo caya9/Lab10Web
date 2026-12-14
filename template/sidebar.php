@@ -23,8 +23,16 @@
             Daftar Artikel
         </a>
 
+        <a href="<?= BASE_URL ?>/artikel/api-demo">
+            Demo API (Fetch)
+        </a>
+
         <a href="<?= BASE_URL ?>/artikel/tambah">
             Tambah Artikel
+        </a>
+
+        <a href="<?= BASE_URL ?>/artikel/api-demo">
+            Demo API (Fetch)
         </a>
 
         <?php if (Auth::user()["role"] === "admin"): ?>

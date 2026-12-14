@@ -71,6 +71,10 @@ $routes = [
 
     "artikel/hapus" =>
         __DIR__ . "/module/artikel/hapus.php",
+    
+        // Demo REST API + Fetch (Praktikum 12)
+    "artikel/api-demo" =>
+        __DIR__ . "/module/artikel/api-demo.php",
 
     // Autentikasi
     "auth/register" =>

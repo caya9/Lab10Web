@@ -115,6 +115,39 @@ class Database
         return $this->execute("DELETE FROM artikel WHERE id = ?", "i", [$id]);
     }
 
+        /* ---------- Tambahan Praktikum 12 (dipakai oleh api/artikel.php) ---------- */
+
+    /** Semua artikel lengkap dengan kolom isi (untuk respons JSON) */
+    public function getAllArtikelDetail()
+    {
+        return $this->select(
+            "SELECT id, judul, kategori, status, isi, created_at FROM artikel ORDER BY id DESC"
+        );
+    }
+
+    /** ID baris terakhir yang di-INSERT pada koneksi ini */
+    public function lastInsertId()
+    {
+        return (int)$this->conn->insert_id;
+    }
+
+    /**
+     * DELETE artikel dan mengembalikan jumlah baris yang terpengaruh.
+     * 0 = ID tidak ditemukan, false = query gagal.
+     */
+    public function deleteArtikelAffected($id)
+    {
+        $stmt = $this->prepare("DELETE FROM artikel WHERE id = ?", "i", [$id]);
+        if (!$stmt->execute()) {
+            error_log($stmt->error);
+            $stmt->close();
+            return false;
+        }
+        $n = $stmt->affected_rows;
+        $stmt->close();
+        return $n;
+    }
+
     public function close()
     {
         $this->conn->close();
